@@ -1,0 +1,495 @@
+/* =========================================================
+   Happy Birthday, Dhachu! — styles
+   Palette: soft pink, lavender/purple, warm gold, cream
+   ========================================================= */
+
+/* ---------- Colour and font settings (change them here) ---------- */
+:root {
+  --pink-soft: #fbe3ee;
+  --pink: #f7b6cf;
+  --pink-deep: #b8336a;      /* dark enough for text on cream */
+  --lavender: #e9ddf7;
+  --purple: #7b3fb0;
+  --purple-deep: #3f1d63;    /* main text colour: very high contrast */
+  --gold: #d4a437;
+  --gold-light: #f6e3a8;
+  --cream: #fffaf3;
+  --white: #ffffff;
+
+  --font-body: "Nunito", "Segoe UI", Arial, sans-serif;
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-script: "Dancing Script", "Brush Script MT", cursive;
+
+  --radius: 24px;
+  --shadow: 0 10px 30px rgba(91, 42, 134, 0.12), 0 2px 6px rgba(91, 42, 134, 0.08);
+}
+
+/* ---------- Basic page setup ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 112.5%; /* 18px base: large, readable text */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  line-height: 1.7;
+  color: var(--purple-deep);
+  /* Pastel gradient background */
+  background:
+    radial-gradient(circle at 10% 15%, rgba(255, 255, 255, 0.7) 0, transparent 35%),
+    radial-gradient(circle at 90% 70%, rgba(246, 227, 168, 0.45) 0, transparent 40%),
+    linear-gradient(160deg, var(--pink-soft) 0%, var(--lavender) 50%, #fdf1dc 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+main {
+  width: min(880px, 92%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Clearly visible keyboard focus ---------- */
+:focus-visible {
+  outline: 4px solid var(--purple-deep);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 8px var(--gold-light);
+}
+
+/* ---------- A. Hero / main heading ---------- */
+.hero {
+  text-align: center;
+  padding: 3.5rem 1rem 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-ornament {
+  font-size: 1.6rem;
+  letter-spacing: 0.4rem;
+  margin: 0 0 0.5rem;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 8vw, 4.6rem);
+  line-height: 1.15;
+  margin: 0;
+  color: var(--purple-deep); /* fallback if gradient text is unsupported */
+  /* Special treatment: rich purple-to-magenta gradient text with a gold glow */
+  background: linear-gradient(90deg, #4a1f78 0%, #8b2f8f 50%, #a72a63 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(246, 227, 168, 0.9)) drop-shadow(0 6px 14px rgba(123, 63, 176, 0.25));
+}
+
+.hero-subtitle {
+  display: inline-block;
+  margin: 1.2rem 0 0;
+  padding: 0.5rem 1.4rem;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  font-weight: 700;
+  color: var(--purple-deep);
+  background: rgba(255, 250, 243, 0.85);
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+
+.cake {
+  display: block;
+  width: min(220px, 55vw);
+  height: auto;
+  margin: 1.8rem auto 0;
+}
+
+/* Candle flames flicker gently */
+.flame {
+  transform-origin: center bottom;
+  transform-box: fill-box;
+  animation: flicker 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: scale(1) rotate(-3deg); opacity: 0.9; }
+  to   { transform: scale(1.12) rotate(3deg); opacity: 1; }
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(212, 164, 55, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Thin gold-to-pink ribbon at the top of each card */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--gold), var(--pink), var(--purple));
+}
+
+.card h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+  line-height: 1.3;
+  color: var(--purple);
+  margin: 0 0 1.2rem;
+}
+
+.heading-icon {
+  margin-right: 0.3rem;
+}
+
+.card p {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+}
+
+.message-card p {
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+/* ---------- C. Why You Are Special ---------- */
+.special-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: special;
+  display: grid;
+  gap: 1rem;
+}
+
+.special-list li {
+  counter-increment: special;
+  position: relative;
+  padding: 1rem 1.2rem 1rem 4rem;
+  background: linear-gradient(135deg, var(--white), var(--pink-soft));
+  border-radius: 18px;
+  border-left: 5px solid var(--pink-deep);
+}
+
+/* Numbered gold circles (decorative; NVDA already announces the list) */
+.special-list li::before {
+  content: counter(special);
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold-light);
+  border: 2px solid var(--gold);
+  font-weight: 700;
+  color: var(--purple-deep);
+}
+
+.special-list strong {
+  display: block;
+  color: var(--pink-deep);
+  font-size: 1.1rem;
+}
+
+/* ---------- D. Wishes ---------- */
+.wishes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.wishes-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  background: linear-gradient(135deg, var(--white), var(--lavender));
+  border-radius: 18px;
+  font-weight: 600;
+  border: 1px solid rgba(123, 63, 176, 0.18);
+}
+
+.wish-icon {
+  flex-shrink: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  border-radius: 50%;
+  background: var(--gold-light);
+}
+
+/* ---------- E. Quotations ---------- */
+.quote {
+  margin: 0 0 1.5rem;
+  padding: 1.4rem 1.5rem 1.2rem 1.5rem;
+  background: var(--white);
+  border-radius: 18px;
+  border-left: 6px solid var(--gold);
+  position: relative;
+}
+
+.quote:last-child {
+  margin-bottom: 0;
+}
+
+/* Large decorative quotation mark */
+.quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.4rem;
+  right: 1rem;
+  font-family: var(--font-heading);
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--gold-light);
+}
+
+.quote blockquote {
+  margin: 0;
+}
+
+.quote blockquote p {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.2rem;
+  margin: 0 0 0.6rem;
+  position: relative;
+}
+
+.quote figcaption {
+  font-weight: 700;
+  color: var(--pink-deep);
+  text-align: right;
+}
+
+/* ---------- F. Make a Wish ---------- */
+.wish-card {
+  text-align: center;
+  background: linear-gradient(160deg, var(--cream), var(--pink-soft));
+}
+
+.wish-button {
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--white);
+  background: linear-gradient(135deg, #7b3fb0, #b8336a);
+  border: 3px solid var(--gold);
+  border-radius: 999px;
+  padding: 1rem 2.6rem;
+  min-height: 56px;              /* large tap target for phones */
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(123, 63, 176, 0.35);
+  touch-action: manipulation;    /* removes the tap delay on mobile */
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wish-button:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 26px rgba(123, 63, 176, 0.45);
+}
+
+.wish-button:active {
+  transform: scale(0.97);
+}
+
+.surprise-message {
+  margin-top: 1.5rem;
+}
+
+/* The revealed surprise (added by script.js) */
+.surprise-box {
+  padding: 1.5rem;
+  background: var(--white);
+  border: 2px dashed var(--gold);
+  border-radius: 20px;
+  animation: reveal 0.9s ease-out both;
+}
+
+.surprise-box p {
+  margin: 0.4rem 0;
+  font-size: 1.15rem;
+}
+
+.surprise-box .surprise-title {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: var(--pink-deep);
+  font-weight: 700;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- G. Closing ---------- */
+.closing {
+  text-align: center;
+  margin: 3rem auto 0;
+  padding: 3rem 1rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.closing-hearts {
+  font-size: 1.8rem;
+  letter-spacing: 0.5rem;
+  margin: 0 0 0.5rem;
+}
+
+.closing-line {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+}
+
+.closing-signature {
+  font-family: var(--font-script);
+  font-size: clamp(2.2rem, 7vw, 3.4rem);
+  color: var(--pink-deep);
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* ---------- Floating decorations ---------- */
+.decorations {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -140px;
+  width: 60px;
+  height: 76px;
+  border-radius: 50% 50% 48% 48%;
+  opacity: 0.55;
+  animation: float-up 22s linear infinite;
+}
+
+/* Balloon string */
+.balloon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 60px;
+  background: rgba(91, 42, 134, 0.35);
+}
+
+.balloon-1 { left: 4%;  background: var(--pink);      animation-delay: 0s; }
+.balloon-2 { left: 88%; background: #c9a7e8;          animation-delay: 6s; }
+.balloon-3 { left: 15%; background: var(--gold-light); animation-delay: 12s; }
+.balloon-4 { left: 76%; background: var(--pink);      animation-delay: 17s; }
+
+@keyframes float-up {
+  0%   { transform: translateY(0) translateX(0); }
+  50%  { transform: translateY(-60vh) translateX(20px); }
+  100% { transform: translateY(-130vh) translateX(-10px); }
+}
+
+.sparkle {
+  position: absolute;
+  color: var(--gold);
+  font-size: 1.4rem;
+  opacity: 0.7;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.sparkle-1 { top: 8%;  left: 8%; }
+.sparkle-2 { top: 20%; right: 7%;  animation-delay: 1s; }
+.sparkle-3 { top: 55%; left: 3%;   animation-delay: 2s; }
+.sparkle-4 { top: 75%; right: 4%;  animation-delay: 0.5s; }
+.sparkle-5 { top: 40%; right: 12%; animation-delay: 1.5s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50%      { opacity: 0.85; transform: scale(1.15); }
+}
+
+/* ---------- Confetti ---------- */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 50;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  opacity: 0.95;
+  animation-name: confetti-fall;
+  animation-timing-function: cubic-bezier(0.25, 0.6, 0.5, 1);
+  animation-fill-mode: forwards;
+}
+
+.confetti-piece.round {
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+}
+
+@keyframes confetti-fall {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--drift), 105vh) rotate(var(--spin)); opacity: 0.8; }
+}
+
+/* ---------- Small screens (phones) ---------- */
+@media (max-width: 600px) {
+  html { font-size: 106%; }
+  .hero { padding-top: 2.5rem; }
+  .special-list li { padding-left: 3.6rem; }
+  .special-list li::before { left: 0.8rem; }
+  .wish-button { width: 100%; padding: 1rem 1.2rem; }
+  .balloon { width: 44px; height: 56px; }
+}
+
+/* ---------- Respect "reduce motion" settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .balloon { display: none; }
+  .wish-button:hover,
+  .wish-button:active { transform: none; }
+}

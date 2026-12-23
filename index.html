@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A birthday greeting for Dhachu's 17th birthday, with love from Grand Pa and Grand Ma.">
+  <title>Happy Birthday, Dhachu!</title>
+
+  <!-- Free Google Fonts (no registration needed). The page still works with fallback fonts if offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <!-- "defer" runs the script after the page has loaded -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Floating balloons and sparkles: purely decorative, hidden from screen readers -->
+  <div class="decorations" aria-hidden="true">
+    <span class="balloon balloon-1"></span>
+    <span class="balloon balloon-2"></span>
+    <span class="balloon balloon-3"></span>
+    <span class="balloon balloon-4"></span>
+    <span class="sparkle sparkle-1">✦</span>
+    <span class="sparkle sparkle-2">✧</span>
+    <span class="sparkle sparkle-3">✦</span>
+    <span class="sparkle sparkle-4">✧</span>
+    <span class="sparkle sparkle-5">✦</span>
+  </div>
+
+  <!-- A. Main birthday heading -->
+  <header class="hero">
+    <p class="hero-ornament" aria-hidden="true">🎈 ✨ 🎂 ✨ 🎈</p>
+    <h1 class="hero-title">Happy Birthday, Dhachu!</h1>
+    <p class="hero-subtitle">Celebrating 17 wonderful years of you!</p>
+
+    <!-- Informative illustration: has a text alternative for screen readers -->
+    <svg class="cake" viewBox="0 0 200 170" role="img" aria-labelledby="cake-title">
+      <title id="cake-title">A birthday cake decorated with hearts and the number 17 in glowing candles</title>
+      <!-- plate -->
+      <ellipse cx="100" cy="158" rx="88" ry="10" fill="#e9d9f5"/>
+      <!-- bottom tier -->
+      <rect x="25" y="100" width="150" height="55" rx="12" fill="#f7b6cf"/>
+      <path d="M25 112 q12 12 25 0 t25 0 t25 0 t25 0 t25 0 t25 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <!-- top tier -->
+      <rect x="50" y="62" width="100" height="42" rx="10" fill="#c9a7e8"/>
+      <path d="M50 72 q12.5 10 25 0 t25 0 t25 0 t25 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <!-- hearts -->
+      <path d="M62 132 c-6 -8 -16 0 0 12 c16 -12 6 -20 0 -12z" fill="#e0457b"/>
+      <path d="M138 132 c-6 -8 -16 0 0 12 c16 -12 6 -20 0 -12z" fill="#e0457b"/>
+      <!-- number 17 -->
+      <text x="100" y="142" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#5b2a86">17</text>
+      <!-- candles -->
+      <rect x="82" y="36" width="10" height="28" rx="3" fill="#f3d27a"/>
+      <rect x="108" y="36" width="10" height="28" rx="3" fill="#f3d27a"/>
+      <!-- flames -->
+      <path class="flame" d="M87 18 q8 10 0 18 q-8 -8 0 -18z" fill="#ff9f43"/>
+      <path class="flame" d="M113 18 q8 10 0 18 q-8 -8 0 -18z" fill="#ff9f43"/>
+    </svg>
+  </header>
+
+  <main>
+
+    <!-- B. Birthday message from Grand Pa and Grand Ma -->
+    <section class="card message-card" aria-labelledby="message-heading">
+      <h2 id="message-heading"><span class="heading-icon" aria-hidden="true">💌</span> A Message from Grand Pa and Grand Ma</h2>
+      <p>
+        My dear Dhachu, it feels like only yesterday we held you in our arms, and today we watch, with hearts full of pride, as you turn a wonderful 17.
+        You have grown into a kind, thoughtful and responsible young man, and every moment with you fills our home with laughter and joy.
+        We bless you with good health, happiness and success in everything you set your heart on.
+        Always remember that, wherever life takes you, our love and prayers will walk beside you.
+      </p>
+    </section>
+
+    <!-- C. Why You Are Special -->
+    <section class="card" aria-labelledby="special-heading">
+      <h2 id="special-heading"><span class="heading-icon" aria-hidden="true">🌟</span> Why You Are Special</h2>
+      <ul class="special-list">
+        <li>
+          <strong>You are a true family person.</strong>
+          You always put your family first, and your love and care make every one of us feel cherished.
+        </li>
+        <li>
+          <strong>You are wonderfully responsible.</strong>
+          We can always count on you; you take on every duty with maturity far beyond your years.
+        </li>
+        <li>
+          <strong>You have a kind and caring heart.</strong>
+          Your gentle nature and respect for others make the people around you feel valued.
+        </li>
+        <li>
+          <strong>You bring endless joy to our family.</strong>
+          Your smile, your laughter and your company turn ordinary days into happy memories.
+        </li>
+        <li>
+          <strong>You have a bright and promising future.</strong>
+          Your intelligence, determination and hard work show us that great things lie ahead of you.
+        </li>
+      </ul>
+    </section>
+
+    <!-- D. Our Wishes for Your Future -->
+    <section class="card" aria-labelledby="wishes-heading">
+      <h2 id="wishes-heading"><span class="heading-icon" aria-hidden="true">🌈</span> Our Wishes for Your Future</h2>
+      <ul class="wishes-list">
+        <li><span class="wish-icon" aria-hidden="true">🏆</span> Success in everything you do.</li>
+        <li><span class="wish-icon" aria-hidden="true">🚀</span> The opportunity to achieve great things in life.</li>
+        <li><span class="wish-icon" aria-hidden="true">😊</span> Happiness and joy every day.</li>
+        <li><span class="wish-icon" aria-hidden="true">💪</span> Good health and strength throughout your life.</li>
+        <li><span class="wish-icon" aria-hidden="true">🌻</span> Prosperity and abundance.</li>
+        <li><span class="wish-icon" aria-hidden="true">⭐</span> The fulfilment of all your goals and dreams.</li>
+      </ul>
+    </section>
+
+    <!-- E. Words to Guide You (real quotations, correctly attributed) -->
+    <section class="card" aria-labelledby="quotes-heading">
+      <h2 id="quotes-heading"><span class="heading-icon" aria-hidden="true">📜</span> Words to Guide You</h2>
+
+      <figure class="quote">
+        <blockquote>
+          <p>There are no secrets to success. It is the result of preparation, hard work, and learning from failure.</p>
+        </blockquote>
+        <figcaption>— Colin Powell</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p>Three things in human life are important: the first is to be kind; the second is to be kind; and the third is to be kind.</p>
+        </blockquote>
+        <figcaption>— Henry James</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p>Whether you think you can, or you think you can't, you're right.</p>
+        </blockquote>
+        <figcaption>— Henry Ford</figcaption>
+      </figure>
+    </section>
+
+    <!-- F. Make a Wish: interactive surprise -->
+    <section class="card wish-card" aria-labelledby="make-wish-heading">
+      <h2 id="make-wish-heading"><span class="heading-icon" aria-hidden="true">🎁</span> Make a Wish</h2>
+      <p>Close your eyes, think of your biggest dream, and press the button below.</p>
+
+      <!-- A real button works with mouse, touch, Tab, Enter and Space automatically -->
+      <button type="button" id="wish-button" class="wish-button">Make a Wish!</button>
+
+      <!-- Screen readers announce new text placed in this live region -->
+      <div id="surprise-message" class="surprise-message" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- G. Closing birthday blessing -->
+  <footer class="closing">
+    <p class="closing-hearts" aria-hidden="true">💖 🌸 💖</p>
+    <p class="closing-line">With lots of love, blessings and hugs,</p>
+    <p class="closing-signature">Grand Pa and Grand Ma ❤️</p>
+  </footer>
+
+  <!-- Confetti pieces are added here by script.js; hidden from screen readers -->
+  <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+
+</body>
+</html>
+
